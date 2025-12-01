@@ -1,0 +1,57 @@
+Candidates (
+    CandID VARCHAR(9) PRIMARY KEY,
+    CandName VARCHAR(200),
+    CandParty VARCHAR(3),
+    CandElectYr INT,
+    CandStateAbbr VARCHAR(2),
+    CandOffice VARCHAR(1),
+    CandOfficeDist INT,
+    CandIncumbent VARCHAR(1),
+    CandStatus VARCHAR(1),
+    CandPCC VARCHAR(9),
+    FOREIGN KEY (CandPCC) REFERENCES Committees (CommID)
+)
+
+Committees (
+    CommID VARCHAR(9) PRIMARY KEY,
+    CommName VARCHAR(200),
+    Designation VARCHAR(1),
+    CommType VARCHAR(1),
+    CommParty VARCHAR(3),
+    FilingFreq VARCHAR(1),
+    InterestGrpCategory VARCHAR(1),
+    ConnOrgName VARCHAR(200),
+    PrimaryCandID VARCHAR(9),
+    FOREIGN KEY (PrimaryCandID) REFERENCES Candidates (CandID)
+)
+
+CandidateCommittee (
+    LinkageID INT PRIMARY KEY,
+    CandID VARCHAR(9),
+    CommID VARCHAR(9),
+    FOREIGN KEY (CandID) REFERENCES Candidates (CandID),
+    FOREIGN KEY (CommID) REFERENCES Committees (CommID)
+)
+
+# Relation Contributions is an amalgamation of committee and individual contributions. 
+# If Source = IND, CommID is the recipient, and OtherID is the committee/candidate sender alongside Individual (Name, city, etc.)
+# If Source = COM, OtherID is the recipient, and CommID is the sender.
+
+Contributions (
+    RecordID BIGINT UNSIGNED PRIMARY KEY,
+    CommID VARCHAR(9),
+    AmendStatus VARCHAR(1),
+    ReportType VARCHAR(3),
+    TranPGI VARCHAR(5),
+    TranType VARCHAR(3),
+    EntityType VARCHAR(3),   
+    Name VARCHAR(200),
+    City VARCHAR(30),
+    State VARCHAR(2),
+    OtherID VARCHAR(9),
+    Occupation VARCHAR(38),
+    TranDate DATE,
+    TranAmount DECIMAL(14,2),
+    Source VARCHAR(3),
+    FOREIGN KEY (CommID) REFERENCES Committees (CommID)
+)

@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Candidates</title>
+    <style>
+      body {
+        font-family: Arial;
+        margin: 30px;
+      }
+      input,
+      button,
+      select {
+        padding: 6px;
+        margin: 4px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        margin-top: 20px;
+      }
+      th,
+      td {
+        border: 1px solid #ccc;
+        padding: 8px;
+      }
+      th {
+        background: #f4f4f4;
+      }
+      #searchResults {
+        border: 1px solid #aaa;
+        position: absolute;
+        background: white;
+        width: 300px;
+        display: none;
+      }
+      #searchResults div {
+        padding: 6px;
+        cursor: pointer;
+      }
+      #searchResults div:hover {
+        background: #f0f0f0;
+      }
+      #candidateReport,
+      #addForm,
+      #updateForm {
+        margin-top: 20px;
+        border: 1px solid #ccc;
+        padding: 10px;
+        background: #fafafa;
+      }
+      .hidden {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Candidates</h1>
+
+    <div>
+      <button onclick="toggleAddForm()">➕ Add Candidate</button>
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Search by name or ID..."
+        autocomplete="off"
+      />
+      <div id="searchResults"></div>
+      <button onclick="updateCandidate()">✏️ Update</button>
+      <button onclick="deleteCandidate()">🗑️ Delete</button>
+    </div>
+
+    <div id="candidateReport"></div>
+
+    <div id="addForm" class="hidden">
+      <h3>Add New Candidate</h3>
+      <div id="addMsg"></div>
+      <form onsubmit="return addCandidate(event)">
+        <input name="CandID" placeholder="CandID (required)" required /><br />
+        <input name="CandName" placeholder="Candidate Name" /><br />
+        <input name="CandParty" placeholder="Party (e.g. DEM)" />
+        <input name="CandElectYr" placeholder="Election Year" /><br />
+        <input name="CandStateAbbr" placeholder="State (e.g. TX)" />
+        <input name="CandOffice" placeholder="Office (e.g. H/S/P)" />
+        <input name="CandOfficeDist" placeholder="District" /><br />
+        <input name="CandIncumbent" placeholder="Incumbent (Y/N)" />
+        <input name="CandStatus" placeholder="Status" />
+        <input name="CandPCC" placeholder="PCC ID" /><br />
+        <button type="submit">Submit</button>
+      </form>
+    </div>
+
+    <div id="updateForm" class="hidden">
+      <h3>Update Candidate</h3>
+      <div id="updateMsg"></div>
+      <form onsubmit="return submitUpdate(event)">
+        <input name="CandID" readonly /><br />
+        <input name="CandName" placeholder="Candidate Name" /><br />
+        <input name="CandParty" placeholder="Party (e.g. DEM)" />
+        <input name="CandElectYr" placeholder="Election Year" /><br />
+        <input name="CandStateAbbr" placeholder="State (e.g. TX)" />
+        <input name="CandOffice" placeholder="Office (e.g. H/S/P)" />
+        <input name="CandOfficeDist" placeholder="District" /><br />
+        <input name="CandIncumbent" placeholder="Incumbent (Y/N)" />
+        <input name="CandStatus" placeholder="Status" />
+        <input name="CandPCC" placeholder="PCC ID" /><br />
+        <button type="submit">Save</button>
+      </form>
+    </div>
+
+    <h3>All Candidates</h3>
+    <table id="candidatesTable">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Party</th>
+          <th>State</th>
+          <th>Office</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <div id="pagination"></div>
+
+    <script>
+      let selectedCand = null;
+
+      function toggleAddForm() {
+        document.getElementById("addForm").classList.toggle("hidden");
+      }
+
+      // Fetch paginated table
+      async function fetchCandidates(page = 1) {
+        const res = await fetch(`/candidates/data?page=${page}`);
+        const data = await res.json();
+        const tbody = document.querySelector("#candidatesTable tbody");
+        tbody.innerHTML = "";
+        data.rows.forEach((r) => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `<td>${r.CandID}</td><td>${r.CandName}</td><td>${r.CandParty || ""}</td><td>${r.CandStateAbbr || ""}</td><td>${r.CandOffice || ""}</td>`;
+          tbody.appendChild(tr);
+        });
+        renderPagination(data.page, data.total_pages);
+      }
+      function renderPagination(page, total) {
+        const pag = document.getElementById("pagination");
+        pag.innerHTML = "";
+        if (page > 1) {
+          const prev = document.createElement("button");
+          prev.textContent = "Prev";
+          prev.onclick = () => fetchCandidates(page - 1);
+          pag.appendChild(prev);
+        }
+        pag.append(` Page ${page} of ${total} `);
+        if (page < total) {
+          const next = document.createElement("button");
+          next.textContent = "Next";
+          next.onclick = () => fetchCandidates(page + 1);
+          pag.appendChild(next);
+        }
+      }
+
+      // Search suggestions
+      const input = document.getElementById("searchInput");
+      const resultsDiv = document.getElementById("searchResults");
+      input.addEventListener("input", async () => {
+        const q = input.value.trim();
+        if (q.length < 4) {
+          resultsDiv.style.display = "none";
+          return;
+        }
+        const res = await fetch(`/candidates/search?q=${q}`);
+        const data = await res.json();
+        if (!data.length) {
+          resultsDiv.style.display = "none";
+          return;
+        }
+        resultsDiv.innerHTML = "";
+        data.forEach((d) => {
+          const div = document.createElement("div");
+          div.textContent = `${d.CandName} (${d.CandID}) - ${d.CandParty || ""}`;
+          div.onclick = () => selectCandidate(d.CandID);
+          resultsDiv.appendChild(div);
+        });
+        resultsDiv.style.display = "block";
+      });
+
+      async function selectCandidate(candID) {
+        selectedCand = candID;
+        resultsDiv.style.display = "none";
+        input.value = candID;
+        const res = await fetch(`/candidates/report/${candID}`);
+        const d = await res.json();
+        if (d.error) {
+          document.getElementById("candidateReport").innerHTML =
+            `<p style='color:red'>${d.error}</p>`;
+          return;
+        }
+        document.getElementById("candidateReport").innerHTML = `
+    <h3>Candidate Report</h3>
+    <p><strong>Name:</strong> ${d.CandName}</p>
+    <p><strong>Party:</strong> ${d.CandParty}</p>
+    <p><strong>State:</strong> ${d.CandStateAbbr}</p>
+    <p><strong>Office:</strong> ${d.CandOffice}</p>
+  `;
+        fillUpdateForm(d);
+      }
+
+      function fillUpdateForm(d) {
+        const f = document.querySelector("#updateForm form");
+        for (const k in d) {
+          if (f[k]) f[k].value = d[k] || "";
+        }
+        document.getElementById("updateForm").classList.remove("hidden");
+      }
+
+      async function addCandidate(e) {
+        e.preventDefault();
+        const form = e.target;
+        const obj = Object.fromEntries(new FormData(form).entries());
+        const res = await fetch("/candidates/add", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(obj),
+        });
+        const msg = await res.json();
+        document.getElementById("addMsg").innerHTML = msg.error
+          ? `<p style='color:red'>${msg.error}</p>`
+          : `<p style='color:green'>${msg.success}</p>`;
+        fetchCandidates();
+      }
+
+      async function submitUpdate(e) {
+        e.preventDefault();
+        const form = e.target;
+        const id = form.CandID.value;
+        const obj = Object.fromEntries(new FormData(form).entries());
+        const res = await fetch(`/candidates/update/${id}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(obj),
+        });
+        const msg = await res.json();
+        document.getElementById("updateMsg").innerHTML = msg.error
+          ? `<p style='color:red'>${msg.error}</p>`
+          : `<p style='color:green'>${msg.success}</p>`;
+        fetchCandidates();
+      }
+
+      async function deleteCandidate() {
+        if (!selectedCand) {
+          alert("Select a candidate first.");
+          return;
+        }
+        if (!confirm(`Delete candidate ${selectedCand}?`)) return;
+        const res = await fetch(`/candidates/delete/${selectedCand}`, {
+          method: "DELETE",
+        });
+        const msg = await res.json();
+        alert(msg.success || msg.error);
+        document.getElementById("candidateReport").innerHTML = "";
+        document.getElementById("updateForm").classList.add("hidden");
+        fetchCandidates();
+      }
+
+      fetchCandidates();
+    </script>
+  </body>
+</html>
