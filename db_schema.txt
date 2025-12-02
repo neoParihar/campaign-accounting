@@ -34,8 +34,14 @@ CandidateCommittee (
 )
 
 # Relation Contributions is an amalgamation of committee and individual contributions. 
-# If Source = IND, CommID is the recipient, and OtherID is the committee/candidate sender alongside Individual (Name, city, etc.)
-# If Source = COM, OtherID is the recipient, and CommID is the sender.
+
+# If Source = "IND", Name, City, State, Occupation refers to the contributor's details, and CommID is the recipient.
+# If the contributions are from candidates or other committees, OtherID holds the contributer's ID
+
+# If Source = "COM", Name, CIty, State, Occupation refers to the recipient's details, and CommID is the contributor.
+# If the contributions are from candidates or other committees, OtherID holds the recipient's ID
+
+$ Regardless of the Source value, if the contributor is an individual, OtherID is NULL
 
 Contributions (
     RecordID BIGINT UNSIGNED PRIMARY KEY,
@@ -48,8 +54,8 @@ Contributions (
     Name VARCHAR(200),
     City VARCHAR(30),
     State VARCHAR(2),
-    OtherID VARCHAR(9),
     Occupation VARCHAR(38),
+    OtherID VARCHAR(9),
     TranDate DATE,
     TranAmount DECIMAL(14,2),
     Source VARCHAR(3),
