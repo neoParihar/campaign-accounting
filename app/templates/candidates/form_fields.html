@@ -1,0 +1,96 @@
+<div class="row g-3">
+
+    <!-- Candidate ID -->
+    <div class="col-md-6">
+        {{ form.CandID.label(class="form-label") }}
+        {{ form.CandID(class="form-control" + (" is-invalid" if form.CandID.errors else "")) }}
+        {% for err in form.CandID.errors %}
+            <div class="invalid-feedback">{{ err }}</div>
+        {% endfor %}
+    </div>
+
+    <!-- Name -->
+    <div class="col-md-6">
+        {{ form.CandName.label(class="form-label") }}
+        {{ form.CandName(class="form-control" + (" is-invalid" if form.CandName.errors else "")) }}
+        {% for err in form.CandName.errors %}
+            <div class="invalid-feedback">{{ err }}</div>
+        {% endfor %}
+    </div>
+
+    <!-- Party -->
+    <div class="col-md-4">
+        {{ form.CandParty.label(class="form-label") }}
+        {{ form.CandParty(class="form-select" + (" is-invalid" if form.CandParty.errors else "")) }}
+        {% for err in form.CandParty.errors %}
+            <div class="invalid-feedback">{{ err }}</div>
+        {% endfor %}
+    </div>
+
+    <!-- Election Year -->
+    <div class="col-md-4">
+        {{ form.CandElectYr.label(class="form-label") }}
+        {{ form.CandElectYr(class="form-control" + (" is-invalid" if form.CandElectYr.errors else "")) }}
+        {% for err in form.CandElectYr.errors %}
+            <div class="invalid-feedback">{{ err }}</div>
+        {% endfor %}
+    </div>
+
+    <!-- State -->
+    <div class="col-md-4">
+        {{ form.CandStateAbbr.label(class="form-label") }}
+        {{ form.CandStateAbbr(class="form-control" + (" is-invalid" if form.CandStateAbbr.errors else "")) }}
+        {% for err in form.CandStateAbbr.errors %}
+            <div class="invalid-feedback">{{ err }}</div>
+        {% endfor %}
+    </div>
+
+    <!-- Office -->
+    <div class="col-md-4">
+        {{ form.CandOffice.label(class="form-label") }}
+        {{ form.CandOffice(class="form-control" + (" is-invalid" if form.CandOffice.errors else "")) }}
+        {% for err in form.CandOffice.errors %}
+            <div class="invalid-feedback">{{ err }}</div>
+        {% endfor %}
+    </div>
+
+    <!-- District -->
+    <div class="col-md-4">
+        {{ form.CandOfficeDist.label(class="form-label") }}
+        {{ form.CandOfficeDist(class="form-control" + (" is-invalid" if form.CandOfficeDist.errors else "")) }}
+        {% for err in form.CandOfficeDist.errors %}
+            <div class="invalid-feedback">{{ err }}</div>
+        {% endfor %}
+    </div>
+
+    <!-- Incumbent -->
+    <div class="col-md-4">
+        {{ form.CandIncumbent.label(class="form-label") }}
+        {{ form.CandIncumbent(class="form-control" + (" is-invalid" if form.CandIncumbent.errors else "")) }}
+        {% for err in form.CandIncumbent.errors %}
+            <div class="invalid-feedback">{{ err }}</div>
+        {% endfor %}
+    </div>
+
+    <!-- Status -->
+    <div class="col-md-4">
+        {{ form.CandStatus.label(class="form-label") }}
+        {{ form.CandStatus(class="form-control" + (" is-invalid" if form.CandStatus.errors else "")) }}
+        {% for err in form.CandStatus.errors %}
+            <div class="invalid-feedback">{{ err }}</div>
+        {% endfor %}
+    </div>
+
+    <!-- Principal Committee ID (FK-sensitive field) -->
+    <div class="col-md-4">
+        {{ form.CandPCC.label(class="form-label") }}
+        {{ form.CandPCC(class="form-control" + (" is-invalid" if form.CandPCC.errors else "")) }}
+        {% for err in form.CandPCC.errors %}
+            <div class="invalid-feedback">{{ err }}</div>
+        {% endfor %}
+        <div class="form-text">
+            Must match an existing Committee ID or leave blank.
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,208 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <h1 class="h3 mb-1">Contributions</h1>
+    <p class="text-muted mb-0">
+      Browse and filter all contribution records in the system.
+    </p>
+  </div>
+  <div class="btn-group">
+    <a href="{{ url_for('contributions.create_ind') }}" class="btn btn-success">
+      + Add IND Contribution
+    </a>
+    <a href="{{ url_for('contributions.create_com') }}" class="btn btn-outline-success">
+      + Add COM Contribution
+    </a>
+  </div>
+</div>
+
+<!-- Filters -->
+<div class="card mb-3">
+  <div class="card-body">
+    <form method="get" class="row g-3 align-items-end">
+
+      {# Row 1 ------------------------------------------------ #}
+      <div class="col-md-4">
+        {{ filter_form.search.label(class="form-label") }}
+        {{ filter_form.search(
+             class="form-control",
+             placeholder="Search by name, city, committee, or ID..."
+           ) }}
+      </div>
+
+      <div class="col-md-2">
+        {{ filter_form.source.label(class="form-label") }}
+        {{ filter_form.source(class="form-select") }}
+      </div>
+
+      <div class="col-md-2">
+        {{ filter_form.state.label(class="form-label") }}
+        {{ filter_form.state(
+             class="form-control",
+             placeholder="e.g. NY",
+             list="state-options"
+           ) }}
+        <datalist id="state-options">
+          <option value="AL">
+          <option value="AK">
+          <option value="AZ">
+          <option value="AR">
+          <option value="CA">
+          <option value="CO">
+          <option value="CT">
+          <option value="DE">
+          <option value="DC">
+          <option value="FL">
+          <option value="GA">
+          <option value="HI">
+          <option value="ID">
+          <option value="IL">
+          <option value="IN">
+          <option value="IA">
+          <option value="KS">
+          <option value="KY">
+          <option value="LA">
+          <option value="ME">
+          <option value="MD">
+          <option value="MA">
+          <option value="MI">
+          <option value="MN">
+          <option value="MS">
+          <option value="MO">
+          <option value="MT">
+          <option value="NE">
+          <option value="NV">
+          <option value="NH">
+          <option value="NJ">
+          <option value="NM">
+          <option value="NY">
+          <option value="NC">
+          <option value="ND">
+          <option value="OH">
+          <option value="OK">
+          <option value="OR">
+          <option value="PA">
+          <option value="RI">
+          <option value="SC">
+          <option value="SD">
+          <option value="TN">
+          <option value="TX">
+          <option value="UT">
+          <option value="VT">
+          <option value="VA">
+          <option value="WA">
+          <option value="WV">
+          <option value="WI">
+          <option value="WY">
+        </datalist>
+      </div>
+
+      <div class="col-md-4">
+        {{ filter_form.comm_id.label(class="form-label") }}
+        {{ filter_form.comm_id(
+             class="form-control",
+             placeholder="Filter by Committee ID (optional)",
+             list="committee-options"
+           ) }}
+        <datalist id="committee-options">
+          {% for cid, label in committee_choices %}
+            <option value="{{ cid }}">{{ label }}</option>
+          {% endfor %}
+        </datalist>
+      </div>
+
+      {# Row 2 ------------------------------------------------ #}
+      <div class="col-md-2">
+        {{ filter_form.min_amount.label(class="form-label") }}
+        {{ filter_form.min_amount(
+             class="form-control",
+             placeholder="Min $"
+           ) }}
+      </div>
+
+      <div class="col-md-2">
+        {{ filter_form.max_amount.label(class="form-label") }}
+        {{ filter_form.max_amount(
+             class="form-control",
+             placeholder="Max $"
+           ) }}
+      </div>
+
+      <div class="col-md-3">
+        {{ filter_form.start_date.label(class="form-label") }}
+        {{ filter_form.start_date(
+             class="form-control",
+             type="date",
+             placeholder="dd-mm-yyyy"
+           ) }}
+      </div>
+
+      <div class="col-md-3">
+        {{ filter_form.end_date.label(class="form-label") }}
+        {{ filter_form.end_date(
+             class="form-control",
+             type="date",
+             placeholder="dd-mm-yyyy"
+           ) }}
+      </div>
+
+      <div class="col-md-2 d-flex justify-content-end gap-2">
+        <button class="btn btn-primary flex-grow-1" type="submit">
+          Apply Filters
+        </button>
+        <a href="{{ url_for('contributions.index') }}"
+           class="btn btn-outline-secondary flex-grow-1">
+          Reset
+        </a>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+<!-- Contributions table -->
+<table class="table table-hover bg-white rounded shadow-sm align-middle">
+  <thead class="table-light">
+    <tr>
+      <th>Date</th>
+      <th>Name</th>
+      <th>City / State</th>
+      <th class="text-end">Amount</th>
+      <th>Source</th>
+      <th>Committee</th>
+      <th>Type</th>
+      <th class="text-end"></th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for c in contributions %}
+    <tr>
+      <td>{{ c.TranDate or "" }}</td>
+      <td>{{ c.Name or "N/A" }}</td>
+      <td>
+        {{ c.City or "" }}{% if c.State %}, {{ c.State }}{% endif %}
+      </td>
+      <td class="text-end">
+        ${{ "%.2f"|format(c.TranAmount or 0) }}
+      </td>
+      <td>{{ c.Source or "N/A" }}</td>
+      <td>{{ c.CommID or "—" }}</td>
+      <td>{{ c.TranType or "—" }}</td>
+      <td class="text-end">
+        <a href="{{ url_for('contributions.detail', record_id=c.RecordID) }}"
+           class="btn btn-sm btn-outline-primary">View</a>
+        <a href="{{ url_for('contributions.edit', record_id=c.RecordID) }}"
+           class="btn btn-sm btn-outline-secondary">Edit</a>
+        <a href="{{ url_for('contributions.delete', record_id=c.RecordID) }}"
+           class="btn btn-sm btn-outline-danger">Delete</a>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+{% include "partials/pagination.html" %}
+
+{% endblock %}

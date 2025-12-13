@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="h3 mb-3">Delete Candidate</h1>
+
+<div class="alert alert-warning">
+  <h4 class="alert-heading">Are you sure?</h4>
+  <p>
+    You are about to delete candidate
+    <strong>{{ candidate.CandName }}</strong>
+    ({{ candidate.CandID }}).
+  </p>
+  <p class="mb-0">This action cannot be undone.</p>
+</div>
+
+<form method="post">
+  {{ form.hidden_tag() }}
+
+  <a href="{{ url_for('candidates.detail', cand_id=candidate.CandID) }}"
+     class="btn btn-secondary">
+    Cancel
+  </a>
+
+  <button type="submit" class="btn btn-danger">
+    {{ form.submit.label.text }}
+  </button>
+</form>
+{% endblock %}

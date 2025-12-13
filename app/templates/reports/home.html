@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="h3 mb-3">Reports</h1>
+<p class="text-muted mb-4">
+  Generate high-level summaries and analytics for candidates and committees.
+</p>
+
+<div class="row g-3">
+  <div class="col-md-6">
+    <div class="card h-100">
+      <div class="card-body d-flex flex-column">
+        <h5 class="card-title">Candidate Funding Report</h5>
+        <p class="card-text text-muted">
+          View total contributions received by each candidate, broken down by individuals,
+          committees, and geography.
+        </p>
+        <ul class="small text-muted mb-3 ps-3">
+          <li>Total and average amounts</li>
+          <li>IND vs COM contributions</li>
+          <li>Top contributing states</li>
+        </ul>
+        <div class="mt-auto text-end">
+          <a href="{{ url_for('reports.candidate_funding') }}" class="btn btn-primary">
+            View Report
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="card h-100">
+      <div class="card-body d-flex flex-column">
+        <h5 class="card-title">Committee Activity Report</h5>
+        <p class="card-text text-muted">
+          Analyze contributions associated with committees, including inflows, outflows, and
+          net amounts.
+        </p>
+        <ul class="small text-muted mb-3 ps-3">
+          <li>Total inflows and outflows</li>
+          <li>IND vs COM breakdown</li>
+          <li>Monthly activity trends</li>
+        </ul>
+        <div class="mt-auto text-end">
+          <a href="{{ url_for('reports.committee_activity') }}" class="btn btn-primary">
+            View Report
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

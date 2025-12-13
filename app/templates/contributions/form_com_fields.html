@@ -1,0 +1,174 @@
+<div class="row g-3">
+
+  <!-- Contributor Committee (required, searchable) -->
+  <div class="col-md-4">
+    {{ form.CommID.label(class="form-label required") }}
+
+    <input
+      type="text"
+      name="{{ form.CommID.name }}"
+      id="{{ form.CommID.id }}"
+      class="form-control{% if form.CommID.errors %} is-invalid{% endif %}"
+      list="com-committee-options"
+      value="{{ form.CommID.data or '' }}"
+      placeholder="Start typing to search for a committee…"
+    >
+
+    <datalist id="com-committee-options">
+      {% for value, label in form.CommID.choices %}
+        {% if value %}
+          <option value="{{ value }}">{{ label }}</option>
+        {% endif %}
+      {% endfor %}
+    </datalist>
+
+    {% for err in form.CommID.errors %}
+      <div class="invalid-feedback">{{ err }}</div>
+    {% endfor %}
+  </div>
+
+  <!-- Transaction Date -->
+  <div class="col-md-4">
+    {{ form.TranDate.label(class="form-label") }}
+    {{ form.TranDate(
+         class="form-control" + (" is-invalid" if form.TranDate.errors else ""),
+         type="date"
+       ) }}
+    {% for err in form.TranDate.errors %}
+      <div class="invalid-feedback">{{ err }}</div>
+    {% endfor %}
+  </div>
+
+  <!-- Amount (required) -->
+  <div class="col-md-4">
+    {{ form.TranAmount.label(class="form-label required") }}
+    {{ form.TranAmount(
+         class="form-control" + (" is-invalid" if form.TranAmount.errors else ""),
+         placeholder="e.g. 500.00"
+       ) }}
+    {% for err in form.TranAmount.errors %}
+      <div class="invalid-feedback">{{ err }}</div>
+    {% endfor %}
+  </div>
+
+  <!-- Recipient Name (required) -->
+  <div class="col-md-8">
+    {{ form.Name.label(class="form-label required") }}
+    {{ form.Name(
+         class="form-control" + (" is-invalid" if form.Name.errors else ""),
+         placeholder="Recipient name"
+       ) }}
+    {% for err in form.Name.errors %}
+      <div class="invalid-feedback">{{ err }}</div>
+    {% endfor %}
+  </div>
+
+  <!-- Recipient City -->
+  <div class="col-md-4">
+    {{ form.City.label(class="form-label") }}
+    {{ form.City(
+         class="form-control" + (" is-invalid" if form.City.errors else ""),
+         placeholder="Recipient city"
+       ) }}
+    {% for err in form.City.errors %}
+      <div class="invalid-feedback">{{ err }}</div>
+    {% endfor %}
+  </div>
+
+  <!-- Recipient State -->
+  <div class="col-md-4">
+    {{ form.State.label(class="form-label") }}
+    {{ form.State(
+         class="form-control" + (" is-invalid" if form.State.errors else ""),
+         placeholder="e.g. CA"
+       ) }}
+    {% for err in form.State.errors %}
+      <div class="invalid-feedback">{{ err }}</div>
+    {% endfor %}
+  </div>
+
+  <!-- Recipient Occupation -->
+  <div class="col-md-4">
+    {{ form.Occupation.label(class="form-label") }}
+    {{ form.Occupation(
+         class="form-control" + (" is-invalid" if form.Occupation.errors else ""),
+         placeholder="Recipient occupation"
+       ) }}
+    {% for err in form.Occupation.errors %}
+      <div class="invalid-feedback">{{ err }}</div>
+    {% endfor %}
+  </div>
+
+  <!-- Recipient ID -->
+  <div class="col-md-4">
+    {{ form.OtherID.label(class="form-label") }}
+    {{ form.OtherID(
+         class="form-control" + (" is-invalid" if form.OtherID.errors else ""),
+         placeholder="Recipient ID (committee/candidate)"
+       ) }}
+    {% for err in form.OtherID.errors %}
+      <div class="invalid-feedback">{{ err }}</div>
+    {% endfor %}
+  </div>
+
+  <!-- Amend Status -->
+  <div class="col-md-4">
+    {{ form.AmendStatus.label(class="form-label") }}
+    {{ form.AmendStatus(
+         class="form-control" + (" is-invalid" if form.AmendStatus.errors else ""),
+         placeholder="e.g. N"
+       ) }}
+    {% for err in form.AmendStatus.errors %}
+      <div class="invalid-feedback">{{ err }}</div>
+    {% endfor %}
+  </div>
+
+  <!-- Report Type -->
+  <div class="col-md-4">
+    {{ form.ReportType.label(class="form-label") }}
+    {{ form.ReportType(
+         class="form-control" + (" is-invalid" if form.ReportType.errors else ""),
+         placeholder="e.g. Q2"
+       ) }}
+    {% for err in form.ReportType.errors %}
+      <div class="invalid-feedback">{{ err }}</div>
+    {% endfor %}
+  </div>
+
+  <!-- Transaction PGI -->
+  <div class="col-md-4">
+    {{ form.TranPGI.label(class="form-label") }}
+    {{ form.TranPGI(
+         class="form-control" + (" is-invalid" if form.TranPGI.errors else ""),
+         placeholder="e.g. P2024"
+       ) }}
+    {% for err in form.TranPGI.errors %}
+      <div class="invalid-feedback">{{ err }}</div>
+    {% endfor %}
+  </div>
+
+  <!-- Transaction Type -->
+  <div class="col-md-4">
+    {{ form.TranType.label(class="form-label") }}
+    {{ form.TranType(
+         class="form-control" + (" is-invalid" if form.TranType.errors else ""),
+         placeholder="e.g. 24K"
+       ) }}
+    {% for err in form.TranType.errors %}
+      <div class="invalid-feedback">{{ err }}</div>
+    {% endfor %}
+  </div>
+
+  <!-- Entity Type -->
+  <div class="col-md-4">
+    {{ form.EntityType.label(class="form-label") }}
+    {{ form.EntityType(
+         class="form-control" + (" is-invalid" if form.EntityType.errors else ""),
+         placeholder="e.g. COM"
+       ) }}
+    {% for err in form.EntityType.errors %}
+      <div class="invalid-feedback">{{ err }}</div>
+    {% endfor %}
+  </div>
+
+</div>

@@ -1,0 +1,91 @@
+<div class="row g-3">
+
+  <!-- Committee ID -->
+  <div class="col-md-6">
+    {{ form.CommID.label(class="form-label") }}
+    {{ form.CommID(class="form-control" + (" is-invalid" if form.CommID.errors else "")) }}
+    {% for error in form.CommID.errors %}
+      <div class="invalid-feedback">{{ error }}</div>
+    {% endfor %}
+  </div>
+
+  <!-- Committee Name -->
+  <div class="col-md-6">
+    {{ form.CommName.label(class="form-label") }}
+    {{ form.CommName(class="form-control" + (" is-invalid" if form.CommName.errors else "")) }}
+    {% for error in form.CommName.errors %}
+      <div class="invalid-feedback">{{ error }}</div>
+    {% endfor %}
+  </div>
+
+  <!-- Committee Type -->
+  <div class="col-md-4">
+    {{ form.CommType.label(class="form-label") }}
+    {{ form.CommType(class="form-select" + (" is-invalid" if form.CommType.errors else "")) }}
+    {% for error in form.CommType.errors %}
+      <div class="invalid-feedback">{{ error }}</div>
+    {% endfor %}
+  </div>
+
+  <!-- Designation -->
+  <div class="col-md-4">
+    {{ form.Designation.label(class="form-label") }}
+    {{ form.Designation(class="form-select" + (" is-invalid" if form.Designation.errors else "")) }}
+    {% for error in form.Designation.errors %}
+      <div class="invalid-feedback">{{ error }}</div>
+    {% endfor %}
+  </div>
+
+  <!-- Party -->
+  <div class="col-md-4">
+    {{ form.CommParty.label(class="form-label") }}
+    {{ form.CommParty(class="form-select" + (" is-invalid" if form.CommParty.errors else "")) }}
+    {% for error in form.CommParty.errors %}
+      <div class="invalid-feedback">{{ error }}</div>
+    {% endfor %}
+  </div>
+
+  <!-- Filing Frequency -->
+  <div class="col-md-4">
+    {{ form.FilingFreq.label(class="form-label") }}
+    {{ form.FilingFreq(class="form-select" + (" is-invalid" if form.FilingFreq.errors else "")) }}
+    {% for error in form.FilingFreq.errors %}
+      <div class="invalid-feedback">{{ error }}</div>
+    {% endfor %}
+  </div>
+
+  <!-- Interest Group Category -->
+  <div class="col-md-4">
+    {{ form.InterestGrpCategory.label(class="form-label") }}
+    {{ form.InterestGrpCategory(class="form-control" + (" is-invalid" if form.InterestGrpCategory.errors else "")) }}
+    {% for error in form.InterestGrpCategory.errors %}
+      <div class="invalid-feedback">{{ error }}</div>
+    {% endfor %}
+  </div>
+
+  <!-- Primary Candidate ID (FK field — important UX!) -->
+  <div class="col-md-4">
+    {{ form.PrimaryCandID.label(class="form-label") }}
+    {{ form.PrimaryCandID(class="form-control" + (" is-invalid" if form.PrimaryCandID.errors else "")) }}
+
+    {% if form.PrimaryCandID.errors %}
+      {% for error in form.PrimaryCandID.errors %}
+        <div class="invalid-feedback">{{ error }}</div>
+      {% endfor %}
+    {% else %}
+      <div class="form-text">
+        Enter a valid Candidate ID (CandID). Leave blank if this committee is not tied to a primary candidate.
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- Connected Organization Name -->
+  <div class="col-12">
+    {{ form.ConnOrgName.label(class="form-label") }}
+    {{ form.ConnOrgName(class="form-control" + (" is-invalid" if form.ConnOrgName.errors else "")) }}
+    {% for error in form.ConnOrgName.errors %}
+      <div class="invalid-feedback">{{ error }}</div>
+    {% endfor %}
+  </div>
+
+</div>

@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="h3 mb-3">Edit Candidate</h1>
+
+<!-- Flash messages -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, msg in messages %}
+      <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+        {{ msg }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<form method="POST" novalidate>
+  {{ form.hidden_tag() }}
+
+  <!-- Row 1: Candidate ID (read-only) + Name -->
+  <div class="row g-3 mb-3">
+    <div class="col-md-6">
+      <label class="form-label">
+        Candidate ID <span class="text-danger">*</span>
+      </label>
+      {{ form.CandID(class="form-control-plaintext") }}
+      <div class="form-text">
+        Candidate IDs cannot be changed.
+      </div>
+      {% for error in form.CandID.errors %}
+        <div class="text-danger small">{{ error }}</div>
+      {% endfor %}
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label">
+        Name <span class="text-danger">*</span>
+      </label>
+      {{ form.CandName(class="form-control") }}
+      {% for error in form.CandName.errors %}
+        <div class="text-danger small">{{ error }}</div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Row 2: Party / Election year / State -->
+  <div class="row g-3 mb-3">
+    <div class="col-md-4">
+      <label class="form-label">Party</label>
+      {{ form.CandParty(class="form-select") }}
+      {% for error in form.CandParty.errors %}
+        <div class="text-danger small">{{ error }}</div>
+      {% endfor %}
+    </div>
+
+    <div class="col-md-4">
+      <label class="form-label">Election Year</label>
+      {{ form.CandElectYr(class="form-control") }}
+      {% for error in form.CandElectYr.errors %}
+        <div class="text-danger small">{{ error }}</div>
+      {% endfor %}
+    </div>
+
+    <div class="col-md-4">
+      <label class="form-label">State</label>
+      {{ form.CandStateAbbr(class="form-select") }}
+      {% for error in form.CandStateAbbr.errors %}
+        <div class="text-danger small">{{ error }}</div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Row 3: Office / District / Incumbent -->
+  <div class="row g-3 mb-3">
+    <div class="col-md-4">
+      <label class="form-label">Office</label>
+      {{ form.CandOffice(class="form-select") }}
+      {% for error in form.CandOffice.errors %}
+        <div class="text-danger small">{{ error }}</div>
+      {% endfor %}
+    </div>
+
+    <div class="col-md-4">
+      <label class="form-label">District</label>
+      {{ form.CandOfficeDist(class="form-control") }}
+      {% for error in form.CandOfficeDist.errors %}
+        <div class="text-danger small">{{ error }}</div>
+      {% endfor %}
+    </div>
+
+    <div class="col-md-4">
+      <label class="form-label">Incumbent Status</label>
+      {{ form.CandIncumbent(class="form-select") }}
+      {% for error in form.CandIncumbent.errors %}
+        <div class="text-danger small">{{ error }}</div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Row 4: Status / PCC with searchable suggestions -->
+  <div class="row g-3 mb-4">
+    <div class="col-md-4">
+      <label class="form-label">Status</label>
+      {{ form.CandStatus(class="form-select") }}
+      {% for error in form.CandStatus.errors %}
+        <div class="text-danger small">{{ error }}</div>
+      {% endfor %}
+    </div>
+
+    <div class="col-md-8">
+      <label class="form-label">Principal Committee ID</label>
+
+      <input
+        type="text"
+        name="{{ form.CandPCC.name }}"
+        id="{{ form.CandPCC.id }}"
+        class="form-control"
+        list="committee-options"
+        value="{{ form.CandPCC.data or '' }}"
+        placeholder="{{ form.CandPCC.render_kw.placeholder }}"
+      >
+
+      <datalist id="committee-options">
+        {% for comm_id, comm_name in committee_suggestions %}
+          <option value="{{ comm_id }}">{{ comm_id }} — {{ comm_name }}</option>
+        {% endfor %}
+      </datalist>
+
+      <div class="form-text">
+        Must match an existing Committee ID or be left blank.
+      </div>
+
+      {% for error in form.CandPCC.errors %}
+        <div class="text-danger small">{{ error }}</div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="d-flex align-items-center gap-3">
+    <button class="btn btn-primary" type="submit">
+      Save Changes
+    </button>
+    <a class="btn btn-secondary"
+       href="{{ url_for('candidates.detail', cand_id=candidate.CandID) }}">
+      Cancel
+    </a>
+    <span class="text-muted small ms-auto">
+      <span class="text-danger">*</span> Required fields
+    </span>
+  </div>
+</form>
+{% endblock %}

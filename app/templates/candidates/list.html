@@ -1,0 +1,189 @@
+{% extends "base.html" %} 
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <h1 class="h3 mb-1">Candidates</h1>
+    <p class="text-muted mb-0">
+      Browse and manage all federal election candidates in the system.
+    </p>
+  </div>
+  <a class="btn btn-success" href="{{ url_for('candidates.create') }}">
+    + Add Candidate
+  </a>
+</div>
+
+<!-- Filters card – consistent with Contributions layout -->
+<div class="card mb-3">
+  <div class="card-body">
+    <form method="get" class="row g-3 align-items-end">
+
+      <!-- Search -->
+      <div class="col-md-6 col-lg-4">
+        <label for="search" class="form-label">Search</label>
+        <input
+          type="text"
+          id="search"
+          name="search"
+          class="form-control"
+          placeholder="Search by candidate name or ID..."
+          value="{{ search or '' }}"
+        >
+      </div>
+
+      <!-- Party -->
+      <div class="col-md-3 col-lg-2">
+        <label for="party" class="form-label">Party</label>
+        <select id="party" name="party" class="form-select">
+          <option value="">All</option>
+          <option value="DEM" {% if party == 'DEM' %}selected{% endif %}>DEM</option>
+          <option value="REP" {% if party == 'REP' %}selected{% endif %}>REP</option>
+          <option value="LIB" {% if party == 'LIB' %}selected{% endif %}>LIB</option>
+          <option value="IND" {% if party == 'IND' %}selected{% endif %}>IND</option>
+          <option value="GRE" {% if party == 'GRE' %}selected{% endif %}>GRE</option>
+          <option value="OTH" {% if party == 'OTH' %}selected{% endif %}>Other</option>
+        </select>
+      </div>
+
+      <!-- State (now dropdown) -->
+      <div class="col-md-3 col-lg-2">
+        <label for="state" class="form-label">State</label>
+        <select id="state" name="state" class="form-select">
+          <option value="">All</option>
+          <option value="AL" {% if state == 'AL' %}selected{% endif %}>AL</option>
+          <option value="AK" {% if state == 'AK' %}selected{% endif %}>AK</option>
+          <option value="AZ" {% if state == 'AZ' %}selected{% endif %}>AZ</option>
+          <option value="AR" {% if state == 'AR' %}selected{% endif %}>AR</option>
+          <option value="CA" {% if state == 'CA' %}selected{% endif %}>CA</option>
+          <option value="CO" {% if state == 'CO' %}selected{% endif %}>CO</option>
+          <option value="CT" {% if state == 'CT' %}selected{% endif %}>CT</option>
+          <option value="DE" {% if state == 'DE' %}selected{% endif %}>DE</option>
+          <option value="DC" {% if state == 'DC' %}selected{% endif %}>DC</option>
+          <option value="FL" {% if state == 'FL' %}selected{% endif %}>FL</option>
+          <option value="GA" {% if state == 'GA' %}selected{% endif %}>GA</option>
+          <option value="HI" {% if state == 'HI' %}selected{% endif %}>HI</option>
+          <option value="ID" {% if state == 'ID' %}selected{% endif %}>ID</option>
+          <option value="IL" {% if state == 'IL' %}selected{% endif %}>IL</option>
+          <option value="IN" {% if state == 'IN' %}selected{% endif %}>IN</option>
+          <option value="IA" {% if state == 'IA' %}selected{% endif %}>IA</option>
+          <option value="KS" {% if state == 'KS' %}selected{% endif %}>KS</option>
+          <option value="KY" {% if state == 'KY' %}selected{% endif %}>KY</option>
+          <option value="LA" {% if state == 'LA' %}selected{% endif %}>LA</option>
+          <option value="ME" {% if state == 'ME' %}selected{% endif %}>ME</option>
+          <option value="MD" {% if state == 'MD' %}selected{% endif %}>MD</option>
+          <option value="MA" {% if state == 'MA' %}selected{% endif %}>MA</option>
+          <option value="MI" {% if state == 'MI' %}selected{% endif %}>MI</option>
+          <option value="MN" {% if state == 'MN' %}selected{% endif %}>MN</option>
+          <option value="MS" {% if state == 'MS' %}selected{% endif %}>MS</option>
+          <option value="MO" {% if state == 'MO' %}selected{% endif %}>MO</option>
+          <option value="MT" {% if state == 'MT' %}selected{% endif %}>MT</option>
+          <option value="NE" {% if state == 'NE' %}selected{% endif %}>NE</option>
+          <option value="NV" {% if state == 'NV' %}selected{% endif %}>NV</option>
+          <option value="NH" {% if state == 'NH' %}selected{% endif %}>NH</option>
+          <option value="NJ" {% if state == 'NJ' %}selected{% endif %}>NJ</option>
+          <option value="NM" {% if state == 'NM' %}selected{% endif %}>NM</option>
+          <option value="NY" {% if state == 'NY' %}selected{% endif %}>NY</option>
+          <option value="NC" {% if state == 'NC' %}selected{% endif %}>NC</option>
+          <option value="ND" {% if state == 'ND' %}selected{% endif %}>ND</option>
+          <option value="OH" {% if state == 'OH' %}selected{% endif %}>OH</option>
+          <option value="OK" {% if state == 'OK' %}selected{% endif %}>OK</option>
+          <option value="OR" {% if state == 'OR' %}selected{% endif %}>OR</option>
+          <option value="PA" {% if state == 'PA' %}selected{% endif %}>PA</option>
+          <option value="RI" {% if state == 'RI' %}selected{% endif %}>RI</option>
+          <option value="SC" {% if state == 'SC' %}selected{% endif %}>SC</option>
+          <option value="SD" {% if state == 'SD' %}selected{% endif %}>SD</option>
+          <option value="TN" {% if state == 'TN' %}selected{% endif %}>TN</option>
+          <option value="TX" {% if state == 'TX' %}selected{% endif %}>TX</option>
+          <option value="UT" {% if state == 'UT' %}selected{% endif %}>UT</option>
+          <option value="VT" {% if state == 'VT' %}selected{% endif %}>VT</option>
+          <option value="VA" {% if state == 'VA' %}selected{% endif %}>VA</option>
+          <option value="WA" {% if state == 'WA' %}selected{% endif %}>WA</option>
+          <option value="WV" {% if state == 'WV' %}selected{% endif %}>WV</option>
+          <option value="WI" {% if state == 'WI' %}selected{% endif %}>WI</option>
+          <option value="WY" {% if state == 'WY' %}selected{% endif %}>WY</option>
+        </select>
+      </div>
+
+      <!-- Office -->
+      <div class="col-md-3 col-lg-2">
+        <label for="office" class="form-label">Office</label>
+        <select id="office" name="office" class="form-select">
+          <option value="">All</option>
+          <option value="H" {% if office == 'H' %}selected{% endif %}>House (H)</option>
+          <option value="S" {% if office == 'S' %}selected{% endif %}>Senate (S)</option>
+          <option value="P" {% if office == 'P' %}selected{% endif %}>President (P)</option>
+        </select>
+      </div>
+
+      <!-- Election year -->
+      <div class="col-md-3 col-lg-2">
+        <label for="election_year" class="form-label">Election Year</label>
+        <input
+          type="number"
+          id="election_year"
+          name="election_year"
+          class="form-control"
+          placeholder="e.g. 2024"
+          value="{{ election_year or '' }}"
+        >
+      </div>
+
+      <!-- Buttons -->
+      <div class="col-12 text-md-end">
+        <button type="submit" class="btn btn-primary me-2">
+          Apply Filters
+        </button>
+        <a href="{{ url_for('candidates.index') }}" class="btn btn-outline-secondary">
+          Reset
+        </a>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+<table class="table table-hover bg-white rounded shadow-sm align-middle">
+  <thead class="table-light">
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Party</th>
+      <th>Election Year</th>
+      <th>State</th>
+      <th>Office</th>
+      <th class="text-end">Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for c in candidates %}
+      <tr>
+        <td>{{ c.CandID }}</td>
+        <td>{{ c.CandName }}</td>
+        <td>{{ c.CandParty or "-" }}</td>
+        <td>{{ c.CandElectYr or "-" }}</td>
+        <td>{{ c.CandStateAbbr or "-" }}</td>
+        <td>{{ c.CandOffice or "-" }}</td>
+        <td class="text-end">
+          <div class="btn-group" role="group">
+            <a href="{{ url_for('candidates.detail', cand_id=c.CandID) }}"
+               class="btn btn-sm btn-outline-primary">
+              View
+            </a>
+            <a href="{{ url_for('candidates.edit', cand_id=c.CandID) }}"
+               class="btn btn-sm btn-outline-secondary">
+              Edit
+            </a>
+            <a href="{{ url_for('candidates.delete', cand_id=c.CandID) }}"
+               class="btn btn-sm btn-outline-danger">
+              Delete
+            </a>
+          </div>
+        </td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% include "partials/pagination.html" %}
+
+{% endblock %}

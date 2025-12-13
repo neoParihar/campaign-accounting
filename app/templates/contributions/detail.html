@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="h3 mb-3">Contribution Details</h1>
+
+<div class="card mb-4">
+  <div class="card-body">
+    <div class="row">
+      <div class="col-md-6">
+        <div class="text-uppercase text-muted small">Amount</div>
+        <div class="fs-3 fw-bold text-success mb-3">
+          ${{ "%.2f"|format(contrib.TranAmount or 0) }}
+        </div>
+
+        <div class="mb-2"><strong>Date:</strong> {{ contrib.TranDate or "—" }}</div>
+        <div class="mb-2"><strong>Source:</strong> {{ contrib.Source or "—" }}</div>
+        <div class="mb-2"><strong>Transaction Type:</strong> {{ contrib.TranType or "—" }}</div>
+        <div class="mb-2"><strong>Entity Type:</strong> {{ contrib.EntityType or "—" }}</div>
+      </div>
+      <div class="col-md-6">
+        <div class="mb-2">
+          <strong>{{ contributor_label }}:</strong> {{ contributor_name or "—" }}
+        </div>
+        <div class="mb-2">
+          <strong>{{ recipient_label }}:</strong> {{ recipient_id or "—" }}
+        </div>
+
+        <div class="mb-2"><strong>Name Field:</strong> {{ contrib.Name or "—" }}</div>
+        <div class="mb-2">
+          <strong>City/State:</strong>
+          {{ contrib.City or "" }}{% if contrib.State %}, {{ contrib.State }}{% endif %}
+        </div>
+        <div class="mb-2"><strong>Occupation:</strong> {{ contrib.Occupation or "—" }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<h4 class="h5 mb-3">Technical Details</h4>
+<div class="card mb-4">
+  <div class="card-body">
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 gy-2">
+
+      <div class="col">
+        <div class="text-uppercase text-muted small">Record ID</div>
+        <div class="fw-semibold">{{ contrib.RecordID }}</div>
+      </div>
+
+      <div class="col">
+        <div class="text-uppercase text-muted small">Committee ID</div>
+        <div class="fw-semibold">{{ contrib.CommID or "—" }}</div>
+      </div>
+
+      <div class="col">
+        <div class="text-uppercase text-muted small">Other ID</div>
+        <div class="fw-semibold">{{ contrib.OtherID or "—" }}</div>
+      </div>
+
+      <div class="col">
+        <div class="text-uppercase text-muted small">Amend Status</div>
+        <div class="fw-semibold">{{ contrib.AmendStatus or "—" }}</div>
+      </div>
+
+      <div class="col">
+        <div class="text-uppercase text-muted small">Report Type</div>
+        <div class="fw-semibold">{{ contrib.ReportType or "—" }}</div>
+      </div>
+
+      <div class="col">
+        <div class="text-uppercase text-muted small">PGI</div>
+        <div class="fw-semibold">{{ contrib.TranPGI or "—" }}</div>
+      </div>
+
+      <div class="col">
+        <div class="text-uppercase text-muted small">Entity Type</div>
+        <div class="fw-semibold">{{ contrib.EntityType or "—" }}</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="mt-3">
+  <a href="{{ url_for('contributions.edit', record_id=contrib.RecordID) }}"
+     class="btn btn-primary">Edit</a>
+  <a href="{{ url_for('contributions.index') }}" class="btn btn-secondary">Back</a>
+</div>
+{% endblock %}

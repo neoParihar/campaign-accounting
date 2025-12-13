@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="h3 mb-3">Candidate Details</h1>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h4>{{ candidate.CandName }}</h4>
+        <p class="text-muted mb-1">{{ candidate.CandID }}</p>
+
+        <div class="row mt-3">
+            <div class="col-md-4"><strong>Party:</strong> {{ candidate.CandParty }}</div>
+            <div class="col-md-4"><strong>Election Year:</strong> {{ candidate.CandElectYr }}</div>
+            <div class="col-md-4"><strong>State:</strong> {{ candidate.CandStateAbbr }}</div>
+        </div>
+
+        <div class="row mt-2">
+            <div class="col-md-4"><strong>Office:</strong> {{ candidate.CandOffice }}</div>
+            <div class="col-md-4"><strong>Status:</strong> {{ candidate.CandStatus }}</div>
+            <div class="col-md-4"><strong>PCC:</strong> {{ candidate.CandPCC }}</div>
+        </div>
+    </div>
+</div>
+
+<h4>Funding Insights</h4>
+<div class="row g-3 mb-4">
+    <div class="col-md-6">
+        <div class="card p-3">
+            <div class="text-uppercase text-muted small">Total Contributions</div>
+            <div class="fs-3 fw-bold">{{ total_count }}</div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card p-3">
+            <div class="text-uppercase text-muted small">Total Amount</div>
+            <div class="fs-3 fw-bold text-success">${{ "%.2f"|format(total_amount) }}</div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-3">
+    <a href="{{ url_for('candidates.edit', cand_id=candidate.CandID) }}" class="btn btn-primary">Edit</a>
+    <a href="{{ url_for('candidates.index') }}" class="btn btn-secondary">Back</a>
+</div>
+
+{% endblock %}

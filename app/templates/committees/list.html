@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <h1 class="h3 mb-1">Committees</h1>
+    <p class="text-muted mb-0">
+      Browse and manage all FEC committees in the system.
+    </p>
+  </div>
+  <a href="{{ url_for('committees.create') }}" class="btn btn-success">
+    + Add Committee
+  </a>
+</div>
+
+<!-- Filters card – consistent layout -->
+<div class="card mb-3">
+  <div class="card-body">
+    <form method="get" class="row g-3 align-items-end">
+
+      <!-- Search -->
+      <div class="col-md-6 col-lg-4">
+        <label for="search" class="form-label">Search</label>
+        <input
+          type="text"
+          id="search"
+          name="search"
+          class="form-control"
+          placeholder="Search by committee name or ID..."
+          value="{{ search or '' }}"
+        >
+      </div>
+
+      <!-- Committee Type -->
+      <div class="col-md-3 col-lg-2">
+        <label for="comm_type" class="form-label">Type</label>
+        <input
+          type="text"
+          id="comm_type"
+          name="comm_type"
+          class="form-control"
+          placeholder="e.g. P, C, N, O"
+          value="{{ comm_type or '' }}"
+        >
+      </div>
+
+      <!-- Party -->
+      <div class="col-md-3 col-lg-2">
+        <label for="comm_party" class="form-label">Party</label>
+        <select id="comm_party" name="comm_party" class="form-select">
+          <option value="">All</option>
+          <option value="DEM" {% if comm_party == 'DEM' %}selected{% endif %}>DEM</option>
+          <option value="REP" {% if comm_party == 'REP' %}selected{% endif %}>REP</option>
+          <option value="LIB" {% if comm_party == 'LIB' %}selected{% endif %}>LIB</option>
+          <option value="IND" {% if comm_party == 'IND' %}selected{% endif %}>IND</option>
+          <option value="GRE" {% if comm_party == 'GRE' %}selected{% endif %}>GRE</option>
+          <option value="OTH" {% if comm_party == 'OTH' %}selected{% endif %}>Other</option>
+        </select>
+      </div>
+
+      <!-- Filing Frequency -->
+      <div class="col-md-3 col-lg-2">
+        <label for="filing" class="form-label">Filing</label>
+        <input
+          type="text"
+          id="filing"
+          name="filing"
+          class="form-control"
+          placeholder="e.g. M, Q, A"
+          value="{{ filing or '' }}"
+        >
+      </div>
+
+      <!-- Buttons -->
+      <div class="col-12 text-md-end">
+        <button type="submit" class="btn btn-primary me-2">
+          Apply Filters
+        </button>
+        <a href="{{ url_for('committees.index') }}" class="btn btn-outline-secondary">
+          Reset
+        </a>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th style="width: 12%">ID</th>
+            <th style="width: 38%">Name</th>
+            <th style="width: 10%">Type</th>
+            <th style="width: 10%">Party</th>
+            <th style="width: 10%">Filing</th>
+            <th style="width: 15%">Primary Candidate</th>
+            <th style="width: 15%" class="text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% if committees %}
+            {% for c in committees %}
+              <tr>
+                <td>{{ c.CommID }}</td>
+                <td>{{ c.CommName or "Unnamed committee" }}</td>
+
+                <td>
+                  {% if c.CommType %}
+                    {{ c.CommType }}
+                  {% else %}
+                    <span class="text-muted">Not set</span>
+                  {% endif %}
+                </td>
+
+                <td>
+                  {% if c.CommParty %}
+                    {{ c.CommParty }}
+                  {% else %}
+                    <span class="text-muted">Not set</span>
+                  {% endif %}
+                </td>
+
+                <td>
+                  {% if c.FilingFreq %}
+                    {{ c.FilingFreq }}
+                  {% else %}
+                    <span class="text-muted">Not set</span>
+                  {% endif %}
+                </td>
+
+                <td>
+                  {% if c.PrimaryCandID %}
+                    {{ c.PrimaryCandID }}
+                  {% else %}
+                    <span class="text-muted">No primary candidate</span>
+                  {% endif %}
+                </td>
+
+                <td class="text-end">
+                  <div class="btn-group" role="group">
+                    <a href="{{ url_for('committees.detail', comm_id=c.CommID) }}"
+                       class="btn btn-sm btn-outline-primary">
+                      View
+                    </a>
+                    <a href="{{ url_for('committees.edit', comm_id=c.CommID) }}"
+                       class="btn btn-sm btn-outline-secondary">
+                      Edit
+                    </a>
+                    <a href="{{ url_for('committees.delete', comm_id=c.CommID) }}"
+                       class="btn btn-sm btn-outline-danger">
+                      Delete
+                    </a>
+                  </div>
+                </td>
+              </tr>
+            {% endfor %}
+          {% else %}
+            <tr>
+              <td colspan="7" class="text-center text-muted py-4">
+                No committees found for the current filters.
+              </td>
+            </tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+{% include "partials/pagination.html" %}
+
+{% endblock %}

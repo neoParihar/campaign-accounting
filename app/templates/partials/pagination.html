@@ -1,0 +1,80 @@
+{# app/templates/partials/pagination.html #}
+{% if pagination and pagination.pages > 1 %}
+  <div class="d-flex flex-column flex-md-row align-items-center justify-content-between mt-3">
+    <div class="small text-muted mb-2 mb-md-0">
+      {% set start = (pagination.page - 1) * pagination.per_page + 1 %}
+      {% set end = start + pagination.items|length - 1 %}
+      Showing {{ start }}–{{ end }} of {{ pagination.total }} records
+    </div>
+
+    {% set search = request.args.get('search', '') %}
+    {% set total_pages = pagination.pages %}
+    {% set current = pagination.page %}
+    {% set window = 2 %}
+    {% set start_page = 1 if current - window < 1 else current - window %}
+    {% set end_page = total_pages if current + window > total_pages else current + window %}
+
+    <nav aria-label="Page navigation">
+      <ul class="pagination mb-0">
+
+        {# Previous button #}
+        <li class="page-item {% if not pagination.has_prev %}disabled{% endif %}">
+          <a class="page-link"
+             href="{{ url_for(request.endpoint, page=pagination.prev_num, search=search) if pagination.has_prev else '#' }}"
+             tabindex="-1">
+            Previous
+          </a>
+        </li>
+
+        {# First page #}
+        {% if start_page > 1 %}
+          <li class="page-item {% if current == 1 %}active{% endif %}">
+            <a class="page-link"
+               href="{{ url_for(request.endpoint, page=1, search=search) }}">1</a>
+          </li>
+
+          {# Ellipsis if gap > 1 #}
+          {% if start_page > 2 %}
+            <li class="page-item disabled">
+              <span class="page-link">…</span>
+            </li>
+          {% endif %}
+        {% endif %}
+
+        {# Main window around current page #}
+        {% for p in range(start_page, end_page + 1) %}
+          <li class="page-item {% if p == current %}active{% endif %}">
+            <a class="page-link"
+               href="{{ url_for(request.endpoint, page=p, search=search) }}">
+              {{ p }}
+            </a>
+          </li>
+        {% endfor %}
+
+        {# Last page #}
+        {% if end_page < total_pages %}
+          {% if end_page < total_pages - 1 %}
+            <li class="page-item disabled">
+              <span class="page-link">…</span>
+            </li>
+          {% endif %}
+
+          <li class="page-item {% if current == total_pages %}active{% endif %}">
+            <a class="page-link"
+               href="{{ url_for(request.endpoint, page=total_pages, search=search) }}">
+              {{ total_pages }}
+            </a>
+          </li>
+        {% endif %}
+
+        {# Next button #}
+        <li class="page-item {% if not pagination.has_next %}disabled{% endif %}">
+          <a class="page-link"
+             href="{{ url_for(request.endpoint, page=pagination.next_num, search=search) if pagination.has_next else '#' }}">
+            Next
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+{% endif %}

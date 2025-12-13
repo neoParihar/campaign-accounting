@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="h3 mb-3">Committee Details</h1>
+
+<div class="card mb-4">
+  <div class="card-body">
+    <h4>{{ committee.CommName }}</h4>
+    <p class="text-muted mb-1">{{ committee.CommID }}</p>
+
+    <div class="row mt-3">
+      <div class="col-md-4">
+        <strong>Type:</strong>
+        {{ committee.CommType or "Not Available" }}
+      </div>
+
+      <div class="col-md-4">
+        <strong>Designation:</strong>
+        {{ committee.Designation or "Not Available" }}
+      </div>
+
+      <div class="col-md-4">
+        <strong>Party:</strong>
+        {{ committee.CommParty or "Not Available" }}
+      </div>
+    </div>
+
+    <div class="row mt-2">
+      <div class="col-md-4">
+        <strong>Filing Frequency:</strong>
+        {{ committee.FilingFreq or "Not Available" }}
+      </div>
+
+      <div class="col-md-4">
+        <strong>Interest Group:</strong>
+        {{ committee.InterestGrpCategory or "Not Available" }}
+      </div>
+
+      <div class="col-md-4">
+        <strong>Primary Candidate ID:</strong>
+        {{ committee.PrimaryCandID or "None Assigned" }}
+      </div>
+    </div>
+
+    <div class="mt-3">
+      <strong>Connected Organization:</strong>
+      {{ committee.ConnOrgName or "No connected organization" }}
+    </div>
+  </div>
+</div>
+
+<h4>Activity Summary</h4>
+<div class="row g-3 mb-4">
+  <div class="col-md-6">
+    <div class="card p-3">
+      <div class="text-uppercase text-muted small">Total Contributions</div>
+      <div class="fs-3 fw-bold">{{ total_count }}</div>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="card p-3">
+      <div class="text-uppercase text-muted small">Total Amount</div>
+      <div class="fs-3 fw-bold text-success">${{ "%.2f"|format(total_amount) }}</div>
+    </div>
+  </div>
+</div>
+
+<div class="mt-3">
+  <a href="{{ url_for('committees.edit', comm_id=committee.CommID) }}" class="btn btn-primary">Edit</a>
+  <a href="{{ url_for('committees.index') }}" class="btn btn-secondary">Back</a>
+</div>
+
+{% endblock %}

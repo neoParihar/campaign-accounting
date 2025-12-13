@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="h3 mb-3">Add Contribution (IND)</h1>
+
+<!-- Flash messages (e.g. FK constraint errors) -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, msg in messages %}
+      <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+        {{ msg }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<form method="POST" novalidate>
+  {{ form.hidden_tag() }}
+
+  {% include "contributions/form_ind_fields.html" %}
+
+  {% if form.errors %}
+    <div class="alert alert-danger mt-3">
+      Please correct the highlighted fields below.
+    </div>
+  {% endif %}
+
+  <div class="d-flex align-items-center gap-3 mt-3">
+    <button class="btn btn-success">Save Contribution</button>
+    <a href="{{ url_for('contributions.index') }}" class="btn btn-secondary">Cancel</a>
+    <span class="text-muted small ms-auto">
+      <span class="text-danger">*</span> Required fields
+    </span>
+  </div>
+</form>
+{% endblock %}
